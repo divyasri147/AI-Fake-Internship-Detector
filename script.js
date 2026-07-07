@@ -1,0 +1,1 @@
+console.log("AI Fake Internship Detector Loaded Successfully");

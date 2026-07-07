@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>AI Fake Internship Detector</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="container">
+
+    <h1 class="title">
+        AI Fake Internship Detector
+    </h1>
+
+    <p class="typing">
+        Detect Scam Internships Using Artificial Intelligence
+    </p>
+
+    <form action="/detect" method="POST">
+
+        <input type="text"
+        name="company"
+        placeholder="Company Name"
+        required>
+
+        <input type="text"
+        name="stipend"
+        placeholder="Stipend Offered"
+        required>
+
+        <input type="text"
+        name="domain"
+        placeholder="Website Domain"
+        required>
+
+        <button type="submit">
+            Analyze Internship
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result-card">
+
+        <h2>{{ result }}</h2>
+
+        <div class="meter">
+
+            <div class="meter-fill"
+            style="width: {{score}}%;">
+
+                {{score}}%
+
+            </div>
+
+        </div>
+
+        <p class="company">
+            Company: {{company}}
+        </p>
+
+        <div class="reasons">
+
+            <h3>Detection Reasons</h3>
+
+            <ul>
+
+                {% for r in reason %}
+
+                    <li>{{ r }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

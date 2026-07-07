@@ -1,0 +1,209 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    height:100vh;
+    background:#050816;
+    overflow:auto;
+    color:white;
+}
+
+/* Animated Background */
+
+.bg-animation{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bg-animation::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#00ffff33 2%,transparent 2%);
+    background-size:80px 80px;
+    animation:move 15s linear infinite;
+}
+
+@keyframes move{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-80px,-80px);
+    }
+}
+
+/* Main Container */
+
+.container{
+    width:420px;
+    margin:40px auto;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 40px #00ffff88;
+}
+
+/* Title */
+
+.title{
+    text-align:center;
+    font-size:42px;
+    color:#00ffff;
+    margin-bottom:10px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px cyan;
+    }
+
+    to{
+        text-shadow:0 0 30px cyan;
+    }
+}
+
+/* Typing Animation */
+
+.typing{
+    text-align:center;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid cyan;
+    width:0;
+    margin:auto;
+    margin-bottom:30px;
+    animation:typing 4s steps(40,end) forwards;
+}
+
+@keyframes typing{
+    to{
+        width:100%;
+    }
+}
+
+/* Inputs */
+
+input{
+    width:100%;
+    padding:16px;
+    margin:12px 0;
+    border:none;
+    border-radius:12px;
+    background:#ffffff22;
+    color:white;
+    font-size:16px;
+}
+
+input::placeholder{
+    color:#dddddd;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(to right,#00ffff,#00ff99);
+    color:black;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px cyan;
+}
+
+/* Result Card */
+
+.result-card{
+    margin-top:25px;
+    padding:20px;
+    border-radius:20px;
+    background:#ffffff11;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.result-card h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* Meter */
+
+.meter{
+    width:100%;
+    height:32px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.meter-fill{
+    height:100%;
+    background:linear-gradient(to right,green,orange,red);
+    text-align:center;
+    line-height:32px;
+    font-weight:bold;
+    color:white;
+}
+
+/* Company */
+
+.company{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+/* Reasons */
+
+.reasons{
+    background:#ffffff10;
+    padding:15px;
+    border-radius:15px;
+}
+
+.reasons h3{
+    color:#00ffff;
+    margin-bottom:10px;
+}
+
+.reasons ul{
+    padding-left:20px;
+}
+
+.reasons li{
+    margin-bottom:10px;
+    line-height:1.5;
+}
